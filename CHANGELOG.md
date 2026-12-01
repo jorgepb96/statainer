@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.21
+
+### Added
+- Optional read-only Docker client configuration mount for authenticated registry access when checking for updates and pulling images ([#29](https://github.com/jorgepb96/statainer/issues/29)).
+- One-click deployment link for RepoCloud.
+
 ## v0.9.20
 
 ### Changed
