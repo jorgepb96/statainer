@@ -1,0 +1,9 @@
+services:
+  statainer:
+    volumes:
+      - type: bind
+        source: "${DOCKER_REGISTRY_CONFIG_FILE:-${HOME}/.docker/config.json}"
+        target: /root/.docker/config.json
+        read_only: true
+        bind:
+          create_host_path: false

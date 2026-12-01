@@ -186,7 +186,7 @@ start, so existing accounts are preserved.
 | `APP_ENV` | Runtime mode. Use `production` behind a reverse proxy | `development` |
 | `REQUIRE_EXPLICIT_SECRET_KEY` | Refuses startup with an ephemeral secret | `true` in production |
 | `LOGIN_MODE` | Login flow: `popup` or `page` | `popup` |
-| `APP_VERSION` | Version shown in the UI footer | repository `VERSION` file (`v0.9.20`) |
+| `APP_VERSION` | Version shown in the UI footer | repository `VERSION` file (`v0.9.21`) |
 | `DATA_DIR` | Directory where the users/settings database is created and persisted (point it at a folder, not a file) | `/app/data` |
 | `DOCKER_SOCKET_URL` | Docker socket URL | `unix:///var/run/docker.sock` |
 | `CADVISOR_URL` | cAdvisor endpoint | `http://cadvisor:8080` |
@@ -268,6 +268,18 @@ The Update Manager is designed around safety and operator visibility.
 - Every successful or failed managed update is recorded in history.
 - Eligible successful updates expose rollback actions.
 - History is persistent and survives modal reloads.
+
+### Docker Registry Authentication
+
+To check for updates and pull images with registry credentials, start Statainer with the optional [Compose override](docker-compose.registry-auth.yml) on the Docker host. It mounts an existing Docker `config.json` into Statainer at `/root/.docker/config.json` in read-only mode.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.registry-auth.yml up -d statainer
+```
+
+The override uses `$HOME/.docker/config.json` by default. To use a different file, set `DOCKER_REGISTRY_CONFIG_FILE` to its absolute path on the Docker host. For other deployment methods, add the same read-only file mount to the Statainer container.
+
+Docker can store credentials in an external helper referenced by `credsStore` or `credHelpers`. Mounting that JSON file alone only works if the helper and its credential store are also available inside the container. For a standalone mount, use a dedicated Docker config with its own `auths` entries backed by read-only registry tokens. Keep that file private and recreate the Statainer container after rotating its credentials.
 
 ### Externally Managed Stacks
 
