@@ -186,7 +186,7 @@ start, so existing accounts are preserved.
 | `APP_ENV` | Runtime mode. Use `production` behind a reverse proxy | `development` |
 | `REQUIRE_EXPLICIT_SECRET_KEY` | Refuses startup with an ephemeral secret | `true` in production |
 | `LOGIN_MODE` | Login flow: `popup` or `page` | `popup` |
-| `APP_VERSION` | Version shown in the UI footer | repository `VERSION` file (`v0.9.21`) |
+| `APP_VERSION` | Version shown in the UI footer | repository `VERSION` file (`v0.9.22`) |
 | `DATA_DIR` | Directory where the users/settings database is created and persisted (point it at a folder, not a file) | `/app/data` |
 | `DOCKER_SOCKET_URL` | Docker socket URL | `unix:///var/run/docker.sock` |
 | `CADVISOR_URL` | cAdvisor endpoint | `http://cadvisor:8080` |

@@ -952,7 +952,8 @@
               <div class="row g-3">
                 <div class="col-sm-6">
                   <label class="form-label" for="notifCpuThreshold">CPU threshold (%)</label>
-                  <input type="number" id="notifCpuThreshold" class="form-control form-control-sm" min="0" max="100">
+                  <input type="number" id="notifCpuThreshold" class="form-control form-control-sm" min="0" max="{{ max_cpu_percent }}" aria-describedby="notifCpuThresholdHelp">
+                  <div class="form-text" id="notifCpuThresholdHelp">100% = 1 core. Maximum on this host: {{ max_cpu_percent }}% ({{ cpu_cores }} {{ 'core' if cpu_cores == 1 else 'cores' }}).</div>
                 </div>
                 <div class="col-sm-6">
                   <label class="form-label" for="notifRamThreshold">RAM threshold (%)</label>

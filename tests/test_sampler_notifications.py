@@ -45,6 +45,19 @@ def test_normalize_notification_settings_includes_advanced_defaults():
     assert settings["dedupe_window_seconds"] == 120
 
 
+def test_cpu_threshold_limit_scales_with_host_cores(monkeypatch):
+    monkeypatch.setattr("metrics_utils.multiprocessing.cpu_count", lambda: 8)
+
+    def normalize(value):
+        return sampler.normalize_notification_settings({"cpu_threshold": value, "ram_threshold": value})
+
+    assert normalize(600)["cpu_threshold"] == 600
+    assert normalize(900)["cpu_threshold"] == 800
+    assert normalize(-5)["cpu_threshold"] == 0
+    # RAM is a share of the memory limit, so it stays capped at 100%.
+    assert normalize(600)["ram_threshold"] == 100
+
+
 def test_should_emit_notification_applies_project_and_container_rules():
     reset_notification_runtime()
     settings = sampler.normalize_notification_settings({

@@ -445,6 +445,9 @@ test('opens pending notifications panel and edits advanced notification settings
   await expect(page.locator('#notifSecurityPrivilegedEnabled')).toBeDisabled();
   await expect(page.locator('#notifSecurityPublicPortsEnabled')).toBeDisabled();
 
+  await expect(page.locator('#notifCpuThreshold')).toHaveAttribute('max', '800');
+  await expect(page.locator('#notifCpuThresholdHelp')).toContainText('800% (8 cores)');
+  await page.locator('#notifCpuThreshold').fill('600');
   await page.selectOption('#notifProjectRuleMode', 'include');
   await page.locator('#notifProjectRules').fill('demo\njobs-*');
   await page.selectOption('#notifContainerRuleMode', 'exclude');
@@ -472,6 +475,7 @@ test('opens pending notifications panel and edits advanced notification settings
 
   const settingsResponse = await request.get('http://127.0.0.1:5100/api/notification-settings');
   const settingsPayload = await settingsResponse.json();
+  expect(settingsPayload.cpu_threshold).toBe(600);
   expect(settingsPayload.project_rule_mode).toBe('include');
   expect(settingsPayload.project_rules).toBe('demo\njobs-*');
   expect(settingsPayload.container_rule_mode).toBe('exclude');

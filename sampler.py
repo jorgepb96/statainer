@@ -26,7 +26,8 @@ from metrics_utils import (
     calc_cpu_percent,
     calc_mem_percent_usage,
     calc_net_io,
-    calc_block_io
+    calc_block_io,
+    get_max_cpu_percent,
 )
 from pushover_client import send as push_notify
 from update_notifications import build_update_available_message, build_update_result_event
@@ -163,7 +164,7 @@ def normalize_notification_settings(settings=None):
     normalized['security_public_ports_enabled'] = _to_bool(raw.get('security_public_ports_enabled'), normalized['security_public_ports_enabled'])
     normalized['security_latest_enabled'] = _to_bool(raw.get('security_latest_enabled'), normalized['security_latest_enabled'])
     normalized['security_docker_socket_enabled'] = _to_bool(raw.get('security_docker_socket_enabled'), normalized['security_docker_socket_enabled'])
-    normalized['cpu_threshold'] = _to_float(raw.get('cpu_threshold'), normalized['cpu_threshold'], minimum=0.0, maximum=100.0)
+    normalized['cpu_threshold'] = _to_float(raw.get('cpu_threshold'), normalized['cpu_threshold'], minimum=0.0, maximum=float(get_max_cpu_percent()))
     normalized['ram_threshold'] = _to_float(raw.get('ram_threshold'), normalized['ram_threshold'], minimum=0.0, maximum=100.0)
     normalized['window_seconds'] = _to_int(raw.get('window_seconds'), normalized['window_seconds'], minimum=1)
     normalized['cooldown_seconds'] = _to_int(raw.get('cooldown_seconds'), normalized['cooldown_seconds'], minimum=0)

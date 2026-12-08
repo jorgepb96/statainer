@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import datetime
+import multiprocessing
 from dateutil import parser
 import math
 
@@ -41,6 +42,11 @@ def format_uptime(total_seconds):
     minutes, seconds = divmod(remainder, 60)      # 60 segundos en un minuto
 
     return f"{days}d {hours}h {minutes}m {seconds}s"
+
+
+def get_max_cpu_percent():
+    """Highest CPU percentage a container can reach: 100% per host core, as in `docker stats`."""
+    return multiprocessing.cpu_count() * 100
 
 
 def calc_cpu_percent(current_stats, prev_stats):

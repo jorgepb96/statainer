@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.9.22
+
+### Fixed
+- **The CPU notification threshold now scales with the number of host cores.** CPU usage is reported as in `docker stats` (100% = one full core), but the threshold was capped at 100%, so on multi-core hosts alerts could not be set above a single core. The limit is now cores × 100 (for example 800% on 8 cores), both in the notification settings dialog and on the server.
+
+### Changed
+- The notification settings dialog now explains the CPU scale and shows the maximum for the current host.
+
+### Notes
+- Saved thresholds keep their value and meaning. If you had set 100% because it was the maximum, raise it to the level you want.
+
 ## v0.9.21
 
 ### Added
